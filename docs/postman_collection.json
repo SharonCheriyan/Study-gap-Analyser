@@ -1,0 +1,107 @@
+{
+  "info": {
+    "name": "StudyGap AI — University Study Gap Analyzer",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://127.0.0.1:8000/api/v1" },
+    { "key": "access_token", "value": "" },
+    { "key": "document_id", "value": "" },
+    { "key": "concept_id", "value": "" },
+    { "key": "assessment_id", "value": "" }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{access_token}}", "type": "string" }]
+  },
+  "item": [
+    {
+      "name": "Auth - Register",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{base_url}}/auth/register",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"student@university.edu\",\n  \"password\": \"StudyGap123\",\n  \"full_name\": \"Ada Lovelace\",\n  \"university\": \"Tech University\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Auth - Login",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{base_url}}/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"student@university.edu\",\n  \"password\": \"StudyGap123\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Profile - Get",
+      "request": { "method": "GET", "url": "{{base_url}}/profile" }
+    },
+    {
+      "name": "Documents - List",
+      "request": { "method": "GET", "url": "{{base_url}}/documents" }
+    },
+    {
+      "name": "Documents - Get Extracted",
+      "request": { "method": "GET", "url": "{{base_url}}/documents/{{document_id}}/extracted" }
+    },
+    {
+      "name": "Concepts - Analysis (Duplicates & Conflicts)",
+      "request": { "method": "GET", "url": "{{base_url}}/concepts/analysis" }
+    },
+    {
+      "name": "Knowledge Graph - Get",
+      "request": { "method": "GET", "url": "{{base_url}}/graph" }
+    },
+    {
+      "name": "Questions - Generate Bank",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{base_url}}/questions/generate",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"questions_per_concept\": 3,\n  \"question_types\": [\"mcq\", \"true_false\", \"short_answer\"],\n  \"bloom_levels\": [1, 2, 3]\n}"
+        }
+      }
+    },
+    {
+      "name": "Assessments - Start Adaptive",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{base_url}}/assessments",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"mode\": \"adaptive\",\n  \"target_concept_ids\": []\n}"
+        }
+      }
+    },
+    {
+      "name": "Assessments - Next Question",
+      "request": { "method": "GET", "url": "{{base_url}}/assessments/{{assessment_id}}/next-question" }
+    },
+    {
+      "name": "Mastery - List Concept Mastery",
+      "request": { "method": "GET", "url": "{{base_url}}/mastery" }
+    },
+    {
+      "name": "Root-Cause - Findings",
+      "request": { "method": "GET", "url": "{{base_url}}/root-cause/findings" }
+    },
+    {
+      "name": "Roadmap - Get Personalized Plan",
+      "request": { "method": "GET", "url": "{{base_url}}/roadmap" }
+    },
+    {
+      "name": "Dashboard - Summary",
+      "request": { "method": "GET", "url": "{{base_url}}/dashboard/summary" }
+    }
+  ]
+}
