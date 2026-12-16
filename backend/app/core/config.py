@@ -5,6 +5,7 @@ from typing import Annotated, Any, Literal
 
 from pydantic import Field, field_validator, model_validator
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
+from sqlalchemy.engine import make_url
 
 _BACKEND_ENV_FILE = str(Path(__file__).resolve().parents[2] / ".env")
 _INSECURE_DEV_SECRETS = {
@@ -70,10 +71,18 @@ class Settings(BaseSettings):
         if not isinstance(value, str):
             return value
         cleaned = value.strip()
+        if len(cleaned) >= 2 and cleaned[0] == cleaned[-1] and cleaned[0] in {"'", '"'}:
+            cleaned = cleaned[1:-1].strip()
         if cleaned.startswith("postgres://"):
-            return "postgresql+psycopg://" + cleaned[len("postgres://") :]
-        if cleaned.startswith("postgresql://"):
-            return "postgresql+psycopg://" + cleaned[len("postgresql://") :]
+            cleaned = "postgresql+psycopg://" + cleaned[len("postgres://") :]
+        elif cleaned.startswith("postgresql://"):
+            cleaned = "postgresql+psycopg://" + cleaned[len("postgresql://") :]
+
+        if cleaned.startswith("postgresql"):
+            parsed = make_url(cleaned)
+            host = (parsed.host or "").lower()
+            if (host.endswith(".supabase.co") or host.endswith(".pooler.supabase.com")) and "sslmode" not in parsed.query:
+                cleaned = parsed.update_query_dict({"sslmode": "require"}).render_as_string(hide_password=False)
         return cleaned
 
     @field_validator("cors_origins", mode="before")

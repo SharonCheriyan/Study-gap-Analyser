@@ -7,12 +7,14 @@ from app.api.v1.router import api_router
 from app.core.config import get_settings
 from app.core.logging import configure_logging
 from app.core.rate_limit import limiter
+from app.db.session import log_safe_db_diagnostics
 
 
 def create_application() -> FastAPI:
     """Create and configure the FastAPI application instance."""
     settings = get_settings()
     configure_logging(debug=settings.debug)
+    log_safe_db_diagnostics(settings.database_url, source="startup")
 
     application = FastAPI(
         title=settings.app_name,
