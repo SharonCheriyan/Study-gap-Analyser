@@ -42,6 +42,7 @@ class Settings(BaseSettings):
     cors_origins: Annotated[list[str], NoDecode] = [
         "http://localhost:5173",
         "http://127.0.0.1:5173",
+        "https://study-gap-analyser.vercel.app",
     ]
 
     storage_backend: Literal["local", "supabase"] = "local"

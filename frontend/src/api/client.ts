@@ -40,7 +40,8 @@ import type {
 } from "../types/mastery";
 import type { RoadmapItem, RoadmapSummary } from "../types/roadmap";
 
-const API_BASE = import.meta.env.VITE_API_BASE_URL ?? "/api/v1";
+const rawApiBase = (import.meta.env.VITE_API_BASE_URL ?? "/api/v1").trim().replace(/\/+$/, "");
+const API_BASE = rawApiBase || "/api/v1";
 
 const ACCESS_KEY = "studygap_access_token";
 const REFRESH_KEY = "studygap_refresh_token";

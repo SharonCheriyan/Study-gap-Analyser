@@ -15,7 +15,7 @@ services:
       - key: JWT_SECRET_KEY
         generateValue: true
       - key: CORS_ORIGINS
-        sync: false
+        value: '["https://study-gap-analyser.vercel.app"]'
       - key: STORAGE_BACKEND
         value: supabase
       - key: SUPABASE_URL
