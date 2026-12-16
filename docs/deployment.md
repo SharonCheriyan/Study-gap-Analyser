@@ -2,7 +2,7 @@
 
 ## 1. Cloud Architecture
 - **Frontend**: **Vercel** (`frontend/`, SPA rewrites configured via `frontend/vercel.json`)
-- **Backend API**: **Render** (`render.yaml`, Docker runtime via `docker/backend.Dockerfile` with Tesseract OCR preinstalled)
+- **Backend API**: **Render** (`render.yaml`, Docker runtime via `backend/Dockerfile` or root `Dockerfile` with Tesseract OCR preinstalled)
 - **Database**: **Supabase PostgreSQL** (with `pgvector` enabled automatically by migration `0008_phase8_embeddings`)
 - **Uploaded Document Storage**: **Private Supabase Storage bucket** (`studygap-documents`, never publicly readable)
 - **AI Provider**: **Google Gemini API** (`LLM_PROVIDER=gemini`, key sent strictly via `x-goog-api-key` header)
@@ -19,7 +19,9 @@
 
 ### Step 2: Render (FastAPI Backend)
 1. Push this repository to GitHub (`.gitignore` excludes `.env`, `backend/.env`, `storage/`, and `*.db`).
-2. In Render, choose **New -> Blueprint** (or **New -> Web Service** with Docker runtime pointing to `./docker/backend.Dockerfile`, context `./backend`), referencing `render.yaml`.
+2. In Render, choose **New -> Blueprint** (referencing `render.yaml`), **or** **New -> Web Service** with Docker runtime:
+   - With default Root Directory (`.`): uses root `./Dockerfile` automatically.
+   - With Root Directory set to `backend`: uses `./backend/Dockerfile` automatically.
 3. Set these Render environment variables:
    - `APP_ENV=production`
    - `DEBUG=false`

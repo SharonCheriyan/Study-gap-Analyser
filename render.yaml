@@ -2,7 +2,7 @@ services:
   - type: web
     name: studygap-ai-backend
     runtime: docker
-    dockerfilePath: ./docker/backend.Dockerfile
+    dockerfilePath: ./backend/Dockerfile
     dockerContext: ./backend
     healthCheckPath: /health
     envVars:
