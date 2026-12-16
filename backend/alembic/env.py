@@ -1,3 +1,4 @@
+import logging
 from logging.config import fileConfig
 
 from alembic import context
@@ -16,7 +17,11 @@ if config.config_file_name is not None:
 settings = get_settings()
 # ConfigParser treats '%' as an interpolation token; escape '%' in URL-encoded passwords.
 config.set_main_option("sqlalchemy.url", settings.database_url.replace("%", "%%"))
-log_safe_db_diagnostics(settings.database_url, source="alembic")
+log_safe_db_diagnostics(
+    settings.database_url,
+    source="alembic",
+    target_logger=logging.getLogger("alembic.env"),
+)
 
 target_metadata = Base.metadata
 

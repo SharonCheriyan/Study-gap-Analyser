@@ -24,10 +24,15 @@ def get_safe_db_diagnostics(database_url: str) -> dict[str, Any]:
     }
 
 
-def log_safe_db_diagnostics(database_url: str, source: str = "app") -> dict[str, Any]:
+def log_safe_db_diagnostics(
+    database_url: str,
+    source: str = "app",
+    target_logger: logging.Logger | None = None,
+) -> dict[str, Any]:
     """Log safe database connection metadata without exposing passwords or full URLs."""
+    active_logger = target_logger or logger
     info = get_safe_db_diagnostics(database_url)
-    logger.info(
+    active_logger.info(
         "[%s] Database target: driver=%s host=%s port=%s username=%s database=%s sslmode=%s",
         source,
         info["driver"],
@@ -39,7 +44,7 @@ def log_safe_db_diagnostics(database_url: str, source: str = "app") -> dict[str,
     )
     host = (info["host"] or "").lower()
     if host.endswith(".pooler.supabase.com") and info["username"] == "postgres":
-        logger.warning(
+        active_logger.warning(
             "[%s] Supabase pooler host detected with username 'postgres' (missing '.<project-ref>' suffix).",
             source,
         )
