@@ -107,6 +107,13 @@ class Settings(BaseSettings):
             self.llm_api_key = self.gemini_api_key.strip()
 
         if self.app_env.strip().lower() == "production":
+            if "cors_origins" not in self.model_fields_set:
+                self.cors_origins = [
+                    origin
+                    for origin in self.cors_origins
+                    if not origin.startswith("http://localhost")
+                    and not origin.startswith("http://127.0.0.1")
+                ]
             if self.jwt_secret_key.strip() in _INSECURE_DEV_SECRETS:
                 raise ValueError(
                     "JWT_SECRET_KEY must be set to a secure secret when APP_ENV=production."

@@ -94,6 +94,17 @@ def test_safe_db_diagnostics_never_exposes_password(caplog) -> None:
 
 
 
+def test_production_excludes_localhost_from_default_cors() -> None:
+    s = Settings(
+        _env_file=None,
+        app_env="production",
+        jwt_secret_key="prod-secret-key-at-least-32-characters-long",
+        storage_backend="local",
+    )
+    assert "https://study-gap-analyser.vercel.app" in s.cors_origins
+    assert not any("localhost" in o or "127.0.0.1" in o for o in s.cors_origins)
+
+
 def test_production_rejects_insecure_jwt_secret_and_missing_supabase_keys() -> None:
     with pytest.raises(ValueError, match="JWT_SECRET_KEY"):
         Settings(
