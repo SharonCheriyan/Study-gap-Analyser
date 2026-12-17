@@ -54,10 +54,12 @@ def log_safe_db_diagnostics(
 def _build_engine():
     settings = get_settings()
     log_safe_db_diagnostics(settings.database_url, source="sqlalchemy")
-    connect_args = {}
+    connect_args: dict[str, Any] = {}
     is_sqlite = settings.database_url.startswith("sqlite")
     if is_sqlite:
         connect_args["check_same_thread"] = False
+    else:
+        connect_args["connect_timeout"] = 10
     engine_instance = create_engine(
         settings.database_url,
         pool_pre_ping=True,

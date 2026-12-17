@@ -41,10 +41,12 @@ def run_migrations_offline() -> None:
 
 def run_migrations_online() -> None:
     """Run migrations in 'online' mode."""
+    connect_args = {} if settings.database_url.startswith("sqlite") else {"connect_timeout": 10}
     connectable = create_engine(
         settings.database_url,
         poolclass=pool.NullPool,
         pool_pre_ping=True,
+        connect_args=connect_args,
     )
 
     with connectable.connect() as connection:

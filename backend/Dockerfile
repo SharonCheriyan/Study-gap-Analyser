@@ -21,6 +21,6 @@ RUN pip install --no-cache-dir . \
 
 USER appuser
 
-EXPOSE 8000
+EXPOSE 10000
 
-CMD ["sh", "-c", "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}"]
+CMD ["sh", "-c", "echo \"[boot] Running database migrations...\" && python -m alembic upgrade head && echo \"[boot] Starting Uvicorn on 0.0.0.0:${PORT:-10000}...\" && exec python -m uvicorn app.main:app --host 0.0.0.0 --port \"${PORT:-10000}\""]
